@@ -10,11 +10,14 @@
 - **What**: `llama` engine support end to end — 128-wide-head kernels, Metaspace + `llama3` tokenizers,
   the checkpoint converter (compressed-tensors NVFP4, fp16/bf16 → `Q8_0`), the `llama`/`llama3` chat
   dialects, the tool-call grammar and parser, the quality suite and the docs pages.
-- **Packs built with it and measured**:
-  <a href="https://huggingface.co/SeniorGrandMaster/Llama-3.1-8B-Lexi-Uncensored-V2-Heretic-Q8_0-Basalt">Llama-3.1-8B Lexi Uncensored V2 (Heretic) Q8_0</a>
+- **Packs built with it and measured** (NVFP4 is the primary pack — 61% of the bytes, twice the decode rate):
+  <a href="https://huggingface.co/SeniorGrandMaster/Llama-3.1-8B-Lexi-Uncensored-V2-Heretic-NVFP4-Basalt">Llama-3.1-8B Lexi Uncensored V2 (Heretic) **NVFP4**</a>
+  — 5.15 GiB, mean KLD **0.0315 ± 0.0007**, top-1 **95.13 ± 0.11%**, PPL ratio **1.0345 ± 0.0010**, refusals **2/100**
   ·
+  <a href="https://huggingface.co/SeniorGrandMaster/Llama-3.1-8B-Lexi-Uncensored-V2-Heretic-Q8_0-Basalt">the same checkpoint at Q8_0</a>
+  (fidelity reference: KLD **0.0044**, top-1 **98.35%**) ·
   <a href="https://huggingface.co/SeniorGrandMaster/Nanbeige4.3-33B-Heretic-NVFP4-Basalt">Nanbeige4.3-33B (Heretic) NVFP4</a>
-  — mean KLD **0.0044 ± 0.0002**, top-1 **98.35 ± 0.05%**, PPL ratio **1.0030 ± 0.0003** (410 conversations, 192,402 rows).
+  — all suites over 410 conversations, 192,402 rows, conversation bootstrap.
 - **Community benchmark rows** ([PR #2478](https://github.com/jesdga95/basalt/pull/2478), `community-1`, RTX 5090):
   Llama-3.1-8B NVFP4 **269 t/s** decode / **30.6k t/s** prefill 16K, the same pack at Q8_0 134 / 14.1k,
   Nanbeige4.3-33B NVFP4 **72 t/s** decode / 9.0k prefill 16K — all with `--kv int8`.
