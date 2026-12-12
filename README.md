@@ -1,8 +1,9 @@
-<p align="center"><b>This fork carries <a href="https://github.com/jesdga95/basalt/pull/2452">PR&nbsp;#2452</a> and <a href="https://github.com/jesdga95/basalt/pull/2453">PR&nbsp;#2453</a>: the <code>llama</code> architecture (plain-Llama / Llama-3 families) for Basalt</b></p>
+<p align="center"><b>This fork carries <a href="https://github.com/jesdga95/basalt/pull/2452">PR&nbsp;#2452</a>, <a href="https://github.com/jesdga95/basalt/pull/2453">PR&nbsp;#2453</a> and <a href="https://github.com/jesdga95/basalt/pull/2478">PR&nbsp;#2478</a>: the <code>llama</code> architecture (plain-Llama / Llama-3 families) for Basalt, and its first community benchmark rows</b></p>
 
 <p align="center">
   <a href="https://github.com/jesdga95/basalt/pull/2452"><img alt="PR 2452: llama architecture" src="https://img.shields.io/badge/PR_2452-llama_architecture-2f855a?style=flat-square"></a>
   <a href="https://github.com/jesdga95/basalt/pull/2453"><img alt="PR 2453: pack-aware chat dialect" src="https://img.shields.io/badge/PR_2453-pack_aware_dialect-2f855a?style=flat-square"></a>
+  <a href="https://github.com/jesdga95/basalt/pull/2478"><img alt="PR 2478: community runs" src="https://img.shields.io/badge/PR_2478-community_runs-2f855a?style=flat-square"></a>
   <img alt="measured on RTX 5090" src="https://img.shields.io/badge/measured-RTX_5090-2f4a74?style=flat-square">
 </p>
 
@@ -14,6 +15,9 @@
   ·
   <a href="https://huggingface.co/SeniorGrandMaster/Nanbeige4.3-33B-Heretic-NVFP4-Basalt">Nanbeige4.3-33B (Heretic) NVFP4</a>
   — mean KLD **0.0044 ± 0.0002**, top-1 **98.35 ± 0.05%**, PPL ratio **1.0030 ± 0.0003** (410 conversations, 192,402 rows).
+- **Community benchmark rows** ([PR #2478](https://github.com/jesdga95/basalt/pull/2478), `community-1`, RTX 5090):
+  Llama-3.1-8B NVFP4 **269 t/s** decode / **30.6k t/s** prefill 16K, the same pack at Q8_0 134 / 14.1k,
+  Nanbeige4.3-33B NVFP4 **72 t/s** decode / 9.0k prefill 16K — all with `--kv int8`.
 - **Branches**: `pr1-llama` (architecture, 12 commits) → `pr2-llama3-tools` (stacked: pack-aware vocabulary).
 
 ---
