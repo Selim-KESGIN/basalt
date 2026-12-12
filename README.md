@@ -26,6 +26,11 @@
   Nanbeige4.3-33B NVFP4 **72 t/s** decode / 9.0k prefill 16K — all with `--kv int8`.
   The row gate closes any row whose model name is not yet in `tools/check_benchmarks.py`, so #2478 was closed and the
   three run files wait on this branch: they reopen as soon as the `llama` names land with #2452.
+- **How they were quantized and measured**: [`tools/recipes/`](https://github.com/Selim-KESGIN/basalt/tree/tools-recipes/tools/recipes)
+  (branch `tools-recipes`) — the NVFP4 quantization recipe, the 100-prompt refusal probe, the `llama3` bench-fixture
+  generator and the pack section-table reader, plus the two traps they encode (`llmcompressor` matches module class
+  names, so lowercase `"linear"` silently quantizes nothing; and `--kv nvfp4`/`k8v5` need 256-wide heads, which this
+  family does not have).
 - **Branches**: `pr1-llama` (architecture, 13 commits) → `pr2-llama3-tools` (stacked: pack-aware vocabulary, 14),
   `pr3-community` (the three run files).
 
