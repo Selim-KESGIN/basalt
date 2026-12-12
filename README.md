@@ -7,6 +7,9 @@
   <img alt="measured on RTX 5090" src="https://img.shields.io/badge/measured-RTX_5090-2f4a74?style=flat-square">
 </p>
 
+- **What did not exist before this work**: `llama` was not an architecture in Basalt — a Llama-2/3/3.1/3.2 checkpoint
+  would not convert, would not load, would not answer. Every pack and every benchmark row on this page exists because
+  that gap was closed here.
 - **What**: `llama` engine support end to end — 128-wide-head kernels, Metaspace + `llama3` tokenizers,
   the checkpoint converter (compressed-tensors NVFP4, fp16/bf16 → `Q8_0`), the `llama`/`llama3` chat
   dialects, the tool-call grammar and parser, the quality suite and the docs pages.
