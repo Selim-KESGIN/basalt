@@ -1,3 +1,23 @@
+<p align="center"><b>This fork carries <a href="https://github.com/jesdga95/basalt/pull/2452">PR&nbsp;#2452</a> and <a href="https://github.com/jesdga95/basalt/pull/2453">PR&nbsp;#2453</a>: the <code>llama</code> architecture (plain-Llama / Llama-3 families) for Basalt</b></p>
+
+<p align="center">
+  <a href="https://github.com/jesdga95/basalt/pull/2452"><img alt="PR 2452: llama architecture" src="https://img.shields.io/badge/PR_2452-llama_architecture-2f855a?style=flat-square"></a>
+  <a href="https://github.com/jesdga95/basalt/pull/2453"><img alt="PR 2453: pack-aware chat dialect" src="https://img.shields.io/badge/PR_2453-pack_aware_dialect-2f855a?style=flat-square"></a>
+  <img alt="measured on RTX 5090" src="https://img.shields.io/badge/measured-RTX_5090-2f4a74?style=flat-square">
+</p>
+
+- **What**: `llama` engine support end to end — 128-wide-head kernels, Metaspace + `llama3` tokenizers,
+  the checkpoint converter (compressed-tensors NVFP4, fp16/bf16 → `Q8_0`), the `llama`/`llama3` chat
+  dialects, the tool-call grammar and parser, the quality suite and the docs pages.
+- **Packs built with it and measured**:
+  <a href="https://huggingface.co/SeniorGrandMaster/Llama-3.1-8B-Lexi-Uncensored-V2-Heretic-Q8_0-Basalt">Llama-3.1-8B Lexi Uncensored V2 (Heretic) Q8_0</a>
+  ·
+  <a href="https://huggingface.co/SeniorGrandMaster/Nanbeige4.3-33B-Heretic-NVFP4-Basalt">Nanbeige4.3-33B (Heretic) NVFP4</a>
+  — mean KLD **0.0044 ± 0.0002**, top-1 **98.35 ± 0.05%**, PPL ratio **1.0030 ± 0.0003** (410 conversations, 192,402 rows).
+- **Branches**: `pr1-llama` (architecture, 12 commits) → `pr2-llama3-tools` (stacked: pack-aware vocabulary).
+
+---
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/basalt-lockup-dark.png"><img src="assets/basalt-lockup-light.png" alt="Basalt" width="480"></picture></p>
 
 Basalt is a local inference engine for large language models: **Qwen3.8-Flash-Next**, **DeepSeek-V4.1-Flash**, **Qwen3.8-27B**, **Qwen4-35B-A3B**, **Qwen3.6-35B-A3B**, **Hy4-flash**, **Inkling 2 Mini**, **ERNIE-5.5-Flash**, **Gemma 4** and **GLM-5.3-Flash**. It runs
